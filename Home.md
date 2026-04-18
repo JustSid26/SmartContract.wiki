@@ -59,5 +59,3 @@ Contracts | CosmWasm (.wasm), Solidity (.sol)
 ---
 
 <p>➡️ Ready to run it? Head over to the <strong>[[Setup &amp; Usage]]</strong> page.</p>
-
-*Built by [[Siddharth Lama (JustSid26)](https://github.com/JustSid26)](https://github.com/JustSid26)*
