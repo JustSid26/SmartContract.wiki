@@ -176,5 +176,3 @@ Validates a contract file.
 
 
 ⬅️ Back to **[[Home]]**
-
-*Built by [[Siddharth Lama (JustSid26)](https://github.com/JustSid26)](https://github.com/JustSid26)*
