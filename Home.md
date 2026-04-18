@@ -43,45 +43,7 @@ Contracts | CosmWasm (.wasm), Solidity (.sol)
 └── README.md
 </code></pre>
 <hr>
-<p>➡️ Ready to run it? Head over to the <strong>[[Setup &amp; Usage]]</strong> page.</p>
-<p><em>Built by <a href="https://github.com/JustSid26">Siddharth Lama (JustSid26)</a></em></p></body></html># SmartContract
 
-A full-stack smart contract validation and deployment system. Upload a contract, validate it against deterministic rules, and deploy it on-chain — all from a single interface.
-
----
-
-## What It Does
-
-Smart contracts are hard to audit. A small logical error or malformed bytecode can cause exploits, broken state transitions, or failed deployments. SmartContract solves this by introducing a **rule-based validator layer** between the developer and the chain.
-
-It supports two contract types:
-
-- **CosmWasm** — validates `.wasm` binary files via CLI or web UI
-- **Solidity** — validates `.sol` source files via the web UI (basic checks)
-
-Once a contract is validated, the user can connect their **MetaMask wallet** and deploy it directly from the browser.
-
----
-
-## System Architecture
-
-![System Architecture](https://github.com/JustSid26/SmartContract/raw/main/docs/SmartContract.png)
-
-The user uploads a contract through the CLI or web UI. The frontend sends it to the Rust backend, which runs validation checks and returns a structured result. If valid, the user can trigger deployment via MetaMask.
-
----
-
-## Tech Stack
-
-| Layer     | Technology                               |
-|-----------|------------------------------------------|
-| Backend   | Rust                                     |
-| Frontend  | TypeScript, React, Next.js               |
-| Styling   | CSS                                      |
-| Wallet    | MetaMask (ethers.js / `window.ethereum`) |
-| Contracts | CosmWasm (`.wasm`), Solidity (`.sol`)    |
-
----
 
 ## Features
 
@@ -96,27 +58,6 @@ The user uploads a contract through the CLI or web UI. The frontend sends it to 
 
 ---
 
-## Repository Structure
-
-```
-SmartContract/
-├── backend/              # Rust HTTP server — validation logic & API
-│   ├── src/
-│   └── target/
-├── contracts/
-│   └── counter_contract/ # Sample CosmWasm contracts (valid + invalid)
-│       └── artifacts/    # .wasm binaries for testing
-├── docs/                 # Architecture diagrams and assets
-├── frontend/             # Next.js web application
-│   ├── app/
-│   ├── lib/
-│   └── public/
-├── .gitignore
-└── README.md
-```
-
----
-
-➡️ Ready to run it? Head over to the **[[Setup & Usage]]** page.
+<p>➡️ Ready to run it? Head over to the <strong>[[Setup &amp; Usage]]</strong> page.</p>
 
 *Built by [[Siddharth Lama (JustSid26)](https://github.com/JustSid26)](https://github.com/JustSid26)*
