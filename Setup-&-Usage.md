@@ -1,4 +1,4 @@
-<html><head></head><body><h1>Setup &amp; Usage</h1>
+<html><head></head><body>
 <p>Full technical guide for installing, running, and using SmartContract locally.</p>
 <hr>
 <h2>Table of Contents</h2>
