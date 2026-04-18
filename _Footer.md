@@ -1,0 +1,1 @@
+*Built by [Siddharth Lama (JustSid26)](https://github.com/JustSid26) · [Repository](https://github.com/JustSid26/SmartContract) · [Report an Issue](https://github.com/JustSid26/SmartContract/issues)*
