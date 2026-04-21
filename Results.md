@@ -44,8 +44,6 @@ curl -F "file=@artifacts/invalid.wasm" http://localhost:3000/api/validate
 
 
 1. **Web UI — Home page** — The upload interface at `http://localhost:3001`
-<br>
-<br>
 <img width="600" height="400" alt="image" src="https://github.com/user-attachments/assets/ea8a6d69-e8a5-4210-92be-228e54807486" />
 <br>
 <br>
