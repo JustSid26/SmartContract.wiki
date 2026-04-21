@@ -3,9 +3,9 @@
 ## Step-by-Step Working
 
 ### Step 1 — User Submits a Contract
-The user provides a `.wasm` smart contract binary through one of two interfaces:
-- **CLI:** using `curl -F "file=@contract.wasm" http://localhost:3000/api/validate`
-- **Web UI:** by navigating to `http://localhost:3001`, clicking **Validate**, and selecting a `.wasm` file via the file picker
+The user provides a smart contract artifact (`.sol` or `.wasm`) through one of two interfaces:
+- **CLI:** using `curl -F "file=@contract.wasm" http://localhost:3000/api/validate` or `curl -F "file=@ValidContract.sol" http://localhost:3000/api/validate`
+- **Web UI:** by navigating to `http://localhost:3001`, clicking **Validate**, and selecting a `.sol` or `.wasm` file via the file picker
 
 ---
 
@@ -14,13 +14,13 @@ The Rust backend (running on port 3000) receives a `POST /api/validate` request 
 
 ---
 
-### Step 3 — WASM Binary Validation
-The validation engine processes the binary through the following checks:
+### Step 3 — Validation by Contract Type
+The validation engine applies checks based on the selected contract type:
 
-1. **Magic number check** — Verifies the file starts with the WASM magic bytes `\0asm` followed by version `0x01000000`.
-2. **Section parsing** — Parses WASM sections (type, import, function, memory, export, code) for structural correctness.
-3. **Export interface check** — Verifies the presence of required CosmWasm entry point exports: `instantiate`, `execute`, `query`.
-4. **Memory limits** — Checks that memory declarations are within CosmWasm's allowed bounds.
+1. **Solidity path** — Parses and validates Solidity input, and can return ABI/bytecode artifacts for deployment.
+2. **WASM magic number check** — Verifies CosmWasm binaries start with WASM magic bytes `\0asm` and valid version.
+3. **WASM section parsing** — Parses key WASM sections for structural correctness.
+4. **CosmWasm interface/memory checks** — Verifies required exports and memory constraints.
 5. **Size validation** — Records the binary size in bytes.
 
 ---
@@ -132,3 +132,40 @@ function validate(wasm_bytes):
          │  { valid: true }    │
          └─────────────────────┘
 ```
+
+
+---
+
+## Solidity Support, Wallet Connection, and Deployment
+
+### Solidity Contract Support
+
+The platform also supports Solidity contract workflows in addition to CosmWasm validation.
+Users can select the Solidity mode from the frontend validator interface and upload `.sol` files.
+The frontend sends the selected file to the backend validation API through the same user flow.
+For Solidity responses, the backend can return compiled artifacts such as ABI and bytecode.
+This enables a continuous path from validation to deployment readiness inside one interface.
+
+### Wallet Connection Workflow
+
+For Solidity and EVM-compatible deployment, wallet integration is handled through MetaMask.
+The UI provides a wallet connect button that requests account access from the browser wallet provider.
+Connected account state is retained in frontend context so deploy actions can use the active address.
+If no wallet is detected, the UI prevents deployment and prompts the user with a clear error.
+For CosmWasm workflows, Keplr wallet integration is used with explicit testnet chain configuration.
+
+### Contract Deployment Flow
+
+After successful validation, users can trigger deployment from the file result row in the UI.
+For Solidity, deployment uses the returned bytecode and sends a transaction via `eth_sendTransaction`.
+The app then polls transaction receipt status until a contract address is available.
+When deployment succeeds, the deployed contract address is displayed in the interface.
+For CosmWasm, deployment follows upload and instantiate steps through `SigningCosmWasmClient`.
+This design keeps validation, wallet authorization, and deployment in one cohesive experience.
+
+### Operational Notes
+
+Deployment actions are intentionally available only for contracts that pass validation first.
+This gating reduces accidental deployment of malformed or unverified contract artifacts.
+Wallet-related failures are reported to the user to support quick recovery and retries.
+Using this combined flow improves developer productivity during local testing and demos.

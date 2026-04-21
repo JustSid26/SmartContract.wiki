@@ -4,7 +4,7 @@
 
 ![System Architecture](https://github.com/JustSid26/SmartContract/raw/main/docs/SmartContract.png)
 
-> *The diagram above illustrates the full request/response flow between the user, the Next.js frontend, the Rust backend, and the WASM validation engine.*
+> *The diagram above illustrates the full request/response flow between the user, the Next.js frontend, the Rust backend, and the smart contract validation engine.*
 
 ---
 
@@ -25,7 +25,7 @@ There is no database layer — validation is stateless. Each request is self-con
 ### 1. Frontend — Next.js (TypeScript/React)
 - **Port:** 3001
 - **Framework:** Next.js 16 with Turbopack
-- **Role:** Renders the web UI; accepts `.wasm` file input from the user via a file picker; sends a `multipart/form-data` POST request to the backend; displays the JSON validation result (valid/invalid, message, size).
+- **Role:** Renders the web UI; accepts `.sol` and `.wasm` input via file picker or drag-and-drop; sends a `multipart/form-data` POST request to the backend; displays structured validation output and deploy readiness.
 - **Key file:** `frontend/app/` — Next.js App Router pages and components
 
 ---
@@ -33,7 +33,7 @@ There is no database layer — validation is stateless. Each request is self-con
 ### 2. Backend — Rust HTTP Server
 - **Port:** 3000
 - **Language:** Rust
-- **Role:** Receives file upload requests at `POST /api/validate`; passes the binary to the validation engine; returns a JSON response.
+- **Role:** Receives file upload requests at `POST /api/validate`; routes Solidity and CosmWasm artifacts through validation logic; returns a JSON response.
 - **Key file:** `backend/src/main.rs`
 - **Response format:**
 ```json
@@ -48,12 +48,12 @@ There is no database layer — validation is stateless. Each request is self-con
 
 ### 3. Validation Engine — Rust Library
 - **Embedded in:** the backend binary (no external process)
-- **Role:** Reads the `.wasm` binary; checks CosmWasm interface compliance (entry points: `instantiate`, `execute`, `query`); validates WASM section structure (type section, import/export tables, memory limits).
+- **Role:** Applies chain-aware checks: Solidity validation/compile path for `.sol` and CosmWasm binary/interface checks for `.wasm` artifacts.
 - **Returns:** a structured result that the HTTP layer serializes to JSON.
 
 ---
 
-### 4. Smart Contract Artifacts — WASM Binaries
+### 4. Smart Contract Artifacts
 - **Location:** `contracts/counter_contract/artifacts/`
 - **Purpose:** Test fixtures. Includes `counter_contract.wasm` (valid) and `invalid.wasm` (intentionally malformed) for development and demonstration.
 
@@ -64,7 +64,7 @@ There is no database layer — validation is stateless. Each request is self-con
 ```
 User (Browser / curl)
         │
-        │  POST /api/validate  (multipart, .wasm file)
+        │  POST /api/validate  (multipart, .sol or .wasm file)
         ▼
 ┌─────────────────────┐
 │  Next.js Frontend   │  ──(proxies or direct call)──▶  ┌──────────────────────┐
@@ -72,7 +72,7 @@ User (Browser / curl)
 └─────────────────────┘                                  │  (port 3000)         │
                                                          │                      │
                                                          │  ┌────────────────┐  │
-                                                         │  │ WASM Validator │  │
+                                                         │  │ Contract Validator │  │
                                                          │  │ (Rust library) │  │
                                                          │  └────────────────┘  │
                                                          └──────────────────────┘
@@ -89,6 +89,43 @@ User (Browser / curl)
 |--------|-----------|----------------|
 | `frontend/` | Next.js 16, TypeScript, React | Web UI, file upload, result display |
 | `backend/src/` | Rust | HTTP server, request routing, JSON serialization |
-| Validation logic | Rust (inline) | CosmWasm WASM binary compliance checking |
-| `contracts/` | WASM binaries | Test artifacts (valid + invalid) |
+| Validation logic | Rust (inline) | Solidity and CosmWasm validation pathways |
+| `contracts/` | Solidity + WASM artifacts | Test artifacts (valid + invalid) |
 | `docs/` | PNG, webp | Architecture diagrams and logo assets |
+
+
+---
+
+## Solidity Support, Wallet Connection, and Deployment
+
+### Solidity Contract Support
+
+The platform also supports Solidity contract workflows in addition to CosmWasm validation.
+Users can select the Solidity mode from the frontend validator interface and upload `.sol` files.
+The frontend sends the selected file to the backend validation API through the same user flow.
+For Solidity responses, the backend can return compiled artifacts such as ABI and bytecode.
+This enables a continuous path from validation to deployment readiness inside one interface.
+
+### Wallet Connection Workflow
+
+For Solidity and EVM-compatible deployment, wallet integration is handled through MetaMask.
+The UI provides a wallet connect button that requests account access from the browser wallet provider.
+Connected account state is retained in frontend context so deploy actions can use the active address.
+If no wallet is detected, the UI prevents deployment and prompts the user with a clear error.
+For CosmWasm workflows, Keplr wallet integration is used with explicit testnet chain configuration.
+
+### Contract Deployment Flow
+
+After successful validation, users can trigger deployment from the file result row in the UI.
+For Solidity, deployment uses the returned bytecode and sends a transaction via `eth_sendTransaction`.
+The app then polls transaction receipt status until a contract address is available.
+When deployment succeeds, the deployed contract address is displayed in the interface.
+For CosmWasm, deployment follows upload and instantiate steps through `SigningCosmWasmClient`.
+This design keeps validation, wallet authorization, and deployment in one cohesive experience.
+
+### Operational Notes
+
+Deployment actions are intentionally available only for contracts that pass validation first.
+This gating reduces accidental deployment of malformed or unverified contract artifacts.
+Wallet-related failures are reported to the user to support quick recovery and retries.
+Using this combined flow improves developer productivity during local testing and demos.
