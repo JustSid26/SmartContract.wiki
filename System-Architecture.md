@@ -2,7 +2,7 @@
 
 ## Architecture Diagram
 
-![System Architecture](https://github.com/JustSid26/SmartContract/raw/main/docs/SmartContract.png)
+<img width="550" height="400" alt="SmartContract" src="https://github.com/user-attachments/assets/eb0e60a2-f657-443f-a20a-194f88f626ee" />
 
 > *The diagram above illustrates the full request/response flow between the user, the Next.js frontend, the Rust backend, and the smart contract validation engine.*
 
