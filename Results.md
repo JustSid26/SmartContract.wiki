@@ -40,15 +40,33 @@ curl -F "file=@artifacts/invalid.wasm" http://localhost:3000/api/validate
 
 ## Screenshots
 
-> *(Add screenshots of the web UI here. You can upload images directly to the GitHub Wiki by dragging them into the editor.)*
 
-Suggested screenshots to capture and add:
+
 
 1. **Web UI — Home page** — The upload interface at `http://localhost:3001`
-2. **Web UI — Validation success** — After uploading `counter_contract.wasm`
-3. **Web UI — Validation failure** — After uploading `invalid.wasm`
-4. **Terminal — Backend startup** — Showing `Server running at http://0.0.0.0:3000`
-5. **Terminal — curl output** — Showing the JSON response
+<br>
+<br>
+<img width="600" height="400" alt="image" src="https://github.com/user-attachments/assets/ea8a6d69-e8a5-4210-92be-228e54807486" />
+<br>
+<br>
+2. **Web UI — Validation success** — After uploading `ValidContract.sol`
+<br>
+<br>
+<img width="600" height="400" alt="image" src="https://github.com/user-attachments/assets/69ff5757-4c1f-487e-92db-2c80153f2690" />
+<br>
+<br>
+3. **Web UI — Validation failure** — After uploading `InvalidContract.sol`
+<br>
+<br>
+<img width="600" height="400" alt="image" src="https://github.com/user-attachments/assets/4996cd0b-5eec-4aa0-b50f-8501e87b73a1" />
+<br>
+<br>
+4. **Terminal — Backend startup** — `Server running at http://0.0.0.0:3000`
+<br>
+<br>
+<img width="600" height="300" alt="image" src="https://github.com/user-attachments/assets/d31cf697-ecc8-4148-bb65-c3fd94a39d25" />
+<br>
+<br>
 
 ---
 
