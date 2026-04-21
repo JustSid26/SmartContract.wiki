@@ -1,1 +1,5 @@
-*Built by [Siddharth Lama (JustSid26)](https://github.com/JustSid26) · [Repository](https://github.com/JustSid26/SmartContract) · [Report an Issue](https://github.com/JustSid26/SmartContract/issues)*
+---
+
+*ContractLens Documentation Wiki © 2026.*
+
+[Home](Home) | [Introduction](Introduction) | [Setup & Usage](Setup-&-Usage) | [System Architecture](System-Architecture)
